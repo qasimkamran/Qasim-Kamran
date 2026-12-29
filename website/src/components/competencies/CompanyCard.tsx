@@ -63,8 +63,8 @@ export default function CompanyCard({
 
     return (
         <article className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-lg shadow-black/10 sm:p-7">
-            <header className="mb-6">
-                <p className="mb-3 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-purple-400/25 bg-purple-400/10 px-3 py-1 text-xs font-medium tracking-wide text-purple-100">
+            <header className="mb-4">
+                <p className="mb-4 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-purple-400/25 bg-purple-400/10 px-3 py-1 text-xs font-medium tracking-wide text-purple-100">
                     <time dateTime={toDateTime(dateRange.start)}>
                         {dateRange.start}
                     </time>
@@ -82,131 +82,131 @@ export default function CompanyCard({
             </header>
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                <section aria-labelledby={`roles-${slugify(competency.company)}`}>
-                    <h3
-                        id={`roles-${slugify(competency.company)}`}
-                        className="mb-4 text-sm font-semibold uppercase tracking-wider text-purple-200"
-                    >
-                        Roles
-                    </h3>
-                    <ol className="relative m-0 list-none p-0">
-                        {competency.roles.map((role, index) => {
-                            const isLast =
-                                index === competency.roles.length - 1;
-                            const isCurrent =
-                                role.endDate.toLowerCase() === "present";
-                            return (
-                            <li
-                                key={`${role.title}-${role.startDate}`}
-                                className={`relative pl-8 ${
-                                    isLast ? "" : "pb-5"
-                                }`}
-                            >
-                                {!isLast && (
-                                    <span
-                                        aria-hidden="true"
-                                        className="absolute bottom-0 left-[7px] top-5 w-0.5 rounded-full bg-gradient-to-b from-purple-400/55 to-purple-400/15"
-                                    />
-                                )}
-                                <span
-                                    aria-hidden="true"
-                                    className={`absolute left-0 top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 ${
-                                        isCurrent
-                                            ? "border-purple-200 bg-purple-400/30 shadow-[0_0_0_4px_rgba(168,85,247,0.18)]"
-                                            : "border-purple-300/70 bg-[#2a123f]"
-                                    }`}
-                                >
-                                    <span
-                                        className={`rounded-full ${
-                                            isCurrent
-                                                ? "h-2 w-2 bg-purple-100"
-                                                : "h-1.5 w-1.5 bg-purple-300/90"
+                    <section aria-labelledby={`roles-${slugify(competency.company)}`}>
+                        <h3
+                            id={`roles-${slugify(competency.company)}`}
+                            className="mb-4 text-sm font-semibold uppercase tracking-wider text-purple-200"
+                        >
+                            Roles
+                        </h3>
+                        <ol className="relative m-0 list-none p-0">
+                            {competency.roles.map((role, index) => {
+                                const isLast =
+                                    index === competency.roles.length - 1;
+                                const isCurrent =
+                                    role.endDate.toLowerCase() === "present";
+                                return (
+                                    <li
+                                        key={`${role.title}-${role.startDate}`}
+                                        className={`relative pl-8 ${
+                                            isLast ? "" : "pb-5"
                                         }`}
-                                    />
-                                </span>
-                                <span
-                                    aria-hidden="true"
-                                    className="absolute left-4 top-3.5 h-px w-4 bg-gradient-to-r from-purple-400/45 to-transparent"
-                                />
-                                <RoleDetails role={role} />
-                            </li>
-                            );
-                        })}
-                    </ol>
-                </section>
-
-                <div className="space-y-8">
-                    <section
-                        aria-labelledby={`stack-${slugify(competency.company)}`}
-                    >
-                        <h3
-                            id={`stack-${slugify(competency.company)}`}
-                            className="mb-4 text-sm font-semibold uppercase tracking-wider text-purple-200"
-                        >
-                            Stack
-                        </h3>
-                        <ul className="flex flex-wrap gap-3">
-                            {competency.stack.map((technology) => (
-                                <li
-                                    key={technology}
-                                    className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 p-2"
-                                    title={technology}
-                                >
-                                    <Image
-                                        src={assetUrl(
-                                            `icons/${toAssetFilenameStem(technology)}.png`,
+                                    >
+                                        {!isLast && (
+                                            <span
+                                                aria-hidden="true"
+                                                className="absolute bottom-0 left-[7px] top-5 w-0.5 rounded-full bg-gradient-to-b from-purple-400/55 to-purple-400/15"
+                                            />
                                         )}
-                                        alt={`${technology} icon`}
-                                        width={40}
-                                        height={40}
-                                        className="h-8 w-8 object-contain"
-                                    />
-                                </li>
-                            ))}
-                        </ul>
+                                        <span
+                                            aria-hidden="true"
+                                            className={`absolute left-0 top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 ${
+                                                isCurrent
+                                                    ? "border-purple-200 bg-purple-400/30 shadow-[0_0_0_4px_rgba(168,85,247,0.18)]"
+                                                    : "border-purple-300/70 bg-[#2a123f]"
+                                            }`}
+                                        >
+                                            <span
+                                                className={`rounded-full ${
+                                                    isCurrent
+                                                        ? "h-2 w-2 bg-purple-100"
+                                                        : "h-1.5 w-1.5 bg-purple-300/90"
+                                                }`}
+                                            />
+                                        </span>
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute left-4 top-3.5 h-px w-4 bg-gradient-to-r from-purple-400/45 to-transparent"
+                                        />
+                                        <RoleDetails role={role} />
+                                    </li>
+                                );
+                            })}
+                        </ol>
                     </section>
 
-                    <section
-                        aria-labelledby={`domain-${slugify(competency.company)}`}
-                    >
-                        <h3
-                            id={`domain-${slugify(competency.company)}`}
-                            className="mb-4 text-sm font-semibold uppercase tracking-wider text-purple-200"
+                    <div className="space-y-8">
+                        <section
+                            aria-labelledby={`stack-${slugify(competency.company)}`}
                         >
-                            Domain
-                        </h3>
-                        <p className="text-base text-purple-100">
-                            {competency.domain}
-                        </p>
-                    </section>
-                </div>
+                            <h3
+                                id={`stack-${slugify(competency.company)}`}
+                                className="mb-4 text-sm font-semibold uppercase tracking-wider text-purple-200"
+                            >
+                                Stack
+                            </h3>
+                            <ul className="flex flex-wrap gap-3">
+                                {competency.stack.map((technology) => (
+                                    <li
+                                        key={technology}
+                                        className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 p-2"
+                                        title={technology}
+                                    >
+                                        <Image
+                                            src={assetUrl(
+                                                `icons/${toAssetFilenameStem(technology)}.png`,
+                                            )}
+                                            alt={`${technology} icon`}
+                                            width={40}
+                                            height={40}
+                                            className="h-8 w-8 object-contain"
+                                        />
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+
+                        <section
+                            aria-labelledby={`domain-${slugify(competency.company)}`}
+                        >
+                            <h3
+                                id={`domain-${slugify(competency.company)}`}
+                                className="mb-4 text-sm font-semibold uppercase tracking-wider text-purple-200"
+                            >
+                                Domain
+                            </h3>
+                            <p className="text-base text-purple-100">
+                                {competency.domain}
+                            </p>
+                        </section>
+                    </div>
             </div>
 
-            {competency.notes.length > 0 && (
-                <section
-                    aria-labelledby={`notes-${slugify(competency.company)}`}
-                    className="mt-8 border-t border-white/10 pt-8"
-                >
-                    <h3
-                        id={`notes-${slugify(competency.company)}`}
-                        className="mb-4 text-sm font-semibold uppercase tracking-wider text-purple-200"
+                {competency.notes.length > 0 && (
+                    <section
+                        aria-labelledby={`notes-${slugify(competency.company)}`}
+                        className="mt-8 border-t border-white/10 pt-8"
                     >
-                        Competencies
-                    </h3>
+                        <h3
+                            id={`notes-${slugify(competency.company)}`}
+                            className="mb-4 text-sm font-semibold uppercase tracking-wider text-purple-200"
+                        >
+                            Competencies
+                        </h3>
 
-                    <div className="grid gap-3 sm:grid-cols-2">
-                        {competency.notes.map((note) => (
-                            <Link
-                                key={note.slug.join("/")}
-                                href={`/blog/${note.slug.join("/")}`}
-                                className="rounded-lg bg-[#2a123f] p-4 font-semibold text-white transition-colors hover:bg-[#3a1a57]"
-                            >
-                                {note.title}
-                            </Link>
-                        ))}
-                    </div>
-                </section>
-            )}
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {competency.notes.map((note) => (
+                                <Link
+                                    key={note.slug.join("/")}
+                                    href={`/blog/${note.slug.join("/")}`}
+                                    className="rounded-lg bg-[#2a123f] p-4 font-semibold text-white transition-colors hover:bg-[#3a1a57]"
+                                >
+                                    {note.title}
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+                )}
         </article>
     );
 }
