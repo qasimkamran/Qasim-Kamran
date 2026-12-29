@@ -119,6 +119,12 @@ dist
 # Firebase cache directory
 .firebase/
 
+# Local editorial assets (generated/downloaded, not tracked)
+public/assets/
+
+# Local editorial worker lock
+.editorial-worker.lock
+
 # TernJS port file
 .tern-port
 

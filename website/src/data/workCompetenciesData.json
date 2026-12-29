@@ -23,7 +23,7 @@
                 "endDate": "July 2022"
             }
         ],
-        "domain": "Supply Chain and Logistics Automation / WCS / WMS",
+        "domain": "Intralogistics Automation & Warehouse Execution Software (WMS/WES/WCS)",
         "stack": ["C", "C++", "Python", "Javascript", "Bash"]
     },
     {
@@ -35,7 +35,7 @@
                 "endDate": "August 2023"
             }
         ],
-        "domain": "Machine Learning w/ Audio",
+        "domain": "AI-Driven Live Broadcast Audio & Automated Mixing",
         "stack": ["Python", "Jupyter", "Tensorflow", "PyTorch"]
     }
 ]

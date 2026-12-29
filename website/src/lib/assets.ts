@@ -1,5 +1,4 @@
-const DEFAULT_ASSET_BASE_URL =
-    "https://qasimkamran-website-assets.s3.amazonaws.com";
+const DEFAULT_ASSET_BASE_URL = "";
 
 export const assetBaseUrl = (
     process.env.NEXT_PUBLIC_ASSET_BASE_URL ?? DEFAULT_ASSET_BASE_URL
@@ -9,8 +8,11 @@ export function assetUrl(assetPath: string): string {
     const normalizedPath = assetPath
         .replace(/^\/+/, "")
         .replace(/^assets\/?/, "");
+    const encodedPath = encodePathSegments(normalizedPath);
 
-    return `${assetBaseUrl}/${encodePathSegments(normalizedPath)}`;
+    return assetBaseUrl
+        ? `${assetBaseUrl}/${encodedPath}`
+        : `/assets/${encodedPath}`;
 }
 
 export function resolveAssetSource(source: string): string {

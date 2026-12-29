@@ -1,0 +1,12 @@
+job/session ID,UTC start,model,input tokens,cached input tokens,output tokens,reasoning tokens,tool calls,command attempts,command failures,retry loops,elapsed wall seconds,output tokens per wall second,compactions,outcome,notes
+ses_d40e09915ffe4xn8m49EyvKPaN,2026-12-29T00:07:15Z,opencode/big-pickle,,,,,0,0,0,0,0.6,,,Failed,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events; OpenCode error: Agent not found: ""editorial-worker"""
+ses_d40df32d6ffeRbn6bDaMPkjvKQ,2026-12-29T00:08:47Z,opencode/big-pickle,,,,,21,7,0,0,175.4,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40b07dbaffe68CIiF7tC3CwPX,2026-12-29T00:59:48Z,opencode/big-pickle,,,,,10,8,0,0,73.4,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40adb2a1ffe55wLn0eqkGxODf,2026-12-29T01:02:51Z,opencode/big-pickle,,,,,14,1,0,0,69.0,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40aa3b5fffeUgBQ789jIN2HVx,2026-12-29T01:06:38Z,opencode/big-pickle,,,,,4,2,0,0,26.8,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40a9c3dcffeCD9uuYyJ07t11F,2026-12-29T01:07:09Z,opencode/big-pickle,,,,,10,7,0,0,49.8,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40a892f7ffeg560KqEb1X8dbT,2026-12-29T01:08:27Z,opencode/big-pickle,,,,,3,3,0,0,15.8,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40a79667ffeCyKGbMITMy8923,2026-12-29T01:09:32Z,opencode/big-pickle,,,,,6,4,0,0,52.7,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40a6ac74ffecqi7RAOlnQHJ7m,2026-12-29T01:10:31Z,opencode/big-pickle,,,,,8,8,0,0,48.2,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40a584f8ffeT2hfHKjtOSnOKA,2026-12-29T01:11:47Z,opencode/big-pickle,,,,,8,5,0,0,36.1,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
+ses_d40a4eb7fffeq3i6TYiHr36jpK,2026-12-29T01:12:26Z,opencode/big-pickle,,,,,8,8,0,0,35.7,,,Complete,"tok/s is wall-clock, not decode TPS; Export unavailable; Tool counts from live events"
