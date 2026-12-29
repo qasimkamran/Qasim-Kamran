@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import {
     type BlogDirectory,
@@ -55,11 +56,22 @@ function FolderSection({ directories }: { directories: BlogDirectory[] }) {
 
     return (
         <section>
-            <h2 className="mb-4 text-xl font-semibold">Folders</h2>
+            <h2 className="mb-8 text-xl font-semibold">Folders</h2>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="border-y border-white/10">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 border-b border-white/10 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-purple-200 sm:grid-cols-[minmax(0,1fr)_auto_minmax(12rem,auto)]">
+                    <span>Name</span>
+                    <span>Posts</span>
+                    <span className="col-span-2 sm:col-span-1">
+                        Last modified
+                    </span>
+                </div>
+
                 {directories.map((folder) => (
-                    <FolderLink key={folder.slug.join("/")} folder={folder} />
+                    <FolderLink
+                        key={folder.slug.join("/")}
+                        folder={folder}
+                    />
                 ))}
             </div>
         </section>
@@ -68,13 +80,39 @@ function FolderSection({ directories }: { directories: BlogDirectory[] }) {
 
 function FolderLink({ folder }: { folder: BlogDirectory }) {
     return (
-        <Link
-            href={`/blog/${folder.slug.join("/")}`}
-            className={`block rounded-lg bg-[#2a123f] p-4 text-white transition-colors hover:bg-[#3a1a57] ${arabicClassName(folder.name, "text-[1.05rem]")}`}
-            {...arabicTextProps(folder.name)}
-        >
-            {folder.name}
-        </Link>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-white/10 px-3 py-3 text-white transition-colors hover:bg-white/5 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_auto_minmax(12rem,auto)]">
+            <Link
+                href={`/blog/${folder.slug.join("/")}`}
+                className={`flex min-w-0 items-center gap-3 ${arabicClassName(folder.name, "text-[1.05rem]")}`}
+                {...arabicTextProps(folder.name)}
+            >
+                <svg
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-purple-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M3.75 6.75h5l1.5 1.5h10v9.75a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V6.75Z"
+                    />
+                </svg>
+                <span className="truncate">{folder.name}</span>
+            </Link>
+            <span className="text-sm text-neutral-400">
+                {folder.postCount} {folder.postCount === 1 ? "post" : "posts"}
+            </span>
+            <span className="col-span-2 text-sm text-neutral-400 sm:col-span-1">
+                <time
+                    dateTime={folder.latestPost.date}
+                >
+                    {folder.latestPost.date}
+                </time>
+            </span>
+        </div>
     );
 }
 
@@ -85,9 +123,9 @@ function NotesSection({ notes }: { notes: BlogNote[] }) {
 
     return (
         <section>
-            <h2 className="mb-4 text-xl font-semibold">Notes</h2>
+            <h2 className="mb-8 text-xl font-semibold">Notes</h2>
 
-            <div className="space-y-3">
+            <div className="space-y-8">
                 {notes.map((note) => (
                     <NoteCard key={note.slug.join("/")} note={note} />
                 ))}
@@ -98,26 +136,35 @@ function NotesSection({ notes }: { notes: BlogNote[] }) {
 
 function NoteCard({ note }: { note: BlogNote }) {
     return (
-        <article className="rounded-lg bg-[#2a123f] p-5 text-white">
-            <div className="flex flex-wrap items-center gap-3">
+        <article className="text-white">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Link
                     href={`/blog/${note.slug.join("/")}`}
                     className={`font-semibold hover:underline ${containsArabic(note.title) ? "text-[1.3125rem]" : "text-xl"}`}
                     {...arabicTextProps(note.title)}
                 >
-                    {note.title}
+                    <ViewTransition
+                        name={`blog-note-title-${note.slug.join("-")}`}
+                        share="blog-note-title"
+                    >
+                        <span className="inline-block max-w-full">
+                            {note.title}
+                        </span>
+                    </ViewTransition>
                 </Link>
 
                 <TagList tags={note.tags} />
             </div>
 
             {note.description && (
-                <p
-                    className={`mt-2 text-purple-100 ${arabicClassName(note.description, "text-[1.05rem]")}`}
-                    {...arabicTextProps(note.description)}
-                >
-                    {note.description}
-                </p>
+                <div className="mt-4 border-t border-white/10 pt-3">
+                    <p
+                        className={`text-purple-100 ${arabicClassName(note.description, "text-[1.05rem]")}`}
+                        {...arabicTextProps(note.description)}
+                    >
+                        {note.description}
+                    </p>
+                </div>
             )}
         </article>
     );

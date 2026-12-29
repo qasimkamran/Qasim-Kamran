@@ -29,6 +29,7 @@ body {
 .site-shell {
   --site-background: #12091f;
   background-color: var(--site-background);
+  transition: background-color 450ms ease;
 }
 
 .horizontal-navbar-shell {
@@ -43,4 +44,91 @@ body {
 :where([lang="ar"], [dir="rtl"]) {
   font-family: var(--font-arabic), Arial, sans-serif;
   line-height: 1.8;
+}
+
+.blog-note-page {
+  transition:
+    background-color 450ms ease,
+    color 450ms ease;
+}
+
+@starting-style {
+  .blog-note-page {
+    background-color: var(--site-background) !important;
+    color: var(--foreground) !important;
+  }
+}
+
+::view-transition-group(.blog-note-title) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.blog-note-title) {
+  animation: blog-note-title-fade-out 450ms ease both;
+}
+
+::view-transition-new(.blog-note-title) {
+  animation: blog-note-title-fade-in 450ms ease both;
+}
+
+.blog-note-delayed-content {
+  animation: blog-note-details-fade-in 250ms ease 300ms both;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes blog-note-title-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes blog-note-title-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blog-note-details-fade-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  1% {
+    opacity: 0;
+    visibility: visible;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.blog-note-title),
+  ::view-transition-old(.blog-note-title),
+  ::view-transition-new(.blog-note-title) {
+    animation: none !important;
+  }
+
+  .blog-note-delayed-content {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .blog-note-page {
+    transition: none;
+  }
+
+  .site-shell {
+    transition: none;
+  }
 }

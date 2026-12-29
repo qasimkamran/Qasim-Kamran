@@ -178,6 +178,12 @@ export type BlogDirectory = {
     type: "directory";
     name: string;
     slug: string[];
+    postCount: number;
+    latestPost: {
+        title: string;
+        slug: string[];
+        date: string;
+    };
 };
 
 export type BlogNote = {
@@ -333,34 +339,65 @@ async function parseNoteMetadata(
     };
 }
 
-async function directoryHasPublishedNotes(
+type PublishedNotesSummary = {
+    postCount: number;
+    latestPost: BlogDirectory["latestPost"] | null;
+};
+
+async function getPublishedNotesSummary(
     node: ContentTreeNode,
     realSegments: string[],
-): Promise<boolean> {
+    slug: string[],
+): Promise<PublishedNotesSummary> {
+    let postCount = 0;
+    let latestPost: PublishedNotesSummary["latestPost"] = null;
+
     for (const filename of node.notes) {
-        const absolutePath = path.join(
-            getVaultPath(),
-            ...realSegments,
-            filename,
+        const noteName = removeMarkdownExtension(filename);
+        const relativePath = path.join(...realSegments, filename);
+        const note = await parseNoteMetadata(
+            relativePath,
+            [...slug, toSlugSegment(noteName)],
         );
-        const source = await fs.readFile(absolutePath, "utf8");
 
-        if (matter(source).data.published !== false)
-            return true;
-    }
+        if (!note || !note.date)
+            continue;
 
-    for (const [folderName, folderNode] of node.folders) {
+        postCount += 1;
+
         if (
-            await directoryHasPublishedNotes(
-                folderNode,
-                [...realSegments, folderName],
-            )
+            !latestPost ||
+            new Date(note.date).getTime() >
+                new Date(latestPost.date).getTime()
         ) {
-            return true;
+            latestPost = {
+                title: note.title,
+                slug: note.slug,
+                date: note.date,
+            };
         }
     }
 
-    return false;
+    for (const [folderName, folderNode] of node.folders) {
+        const summary = await getPublishedNotesSummary(
+            folderNode,
+            [...realSegments, folderName],
+            [...slug, toSlugSegment(folderName)],
+        );
+
+        postCount += summary.postCount;
+
+        if (
+            summary.latestPost &&
+            (!latestPost ||
+                new Date(summary.latestPost.date).getTime() >
+                    new Date(latestPost.date).getTime())
+        ) {
+            latestPost = summary.latestPost;
+        }
+    }
+
+    return { postCount, latestPost };
 }
 
 export async function getDirectoryContents(
@@ -377,18 +414,21 @@ export async function getDirectoryContents(
         await Promise.all(
             Array.from(resolvedDirectory.node.folders.entries())
                 .map(async ([folderName, folderNode]) => {
-                    const hasPublishedNotes = await directoryHasPublishedNotes(
+                    const summary = await getPublishedNotesSummary(
                         folderNode,
                         [...resolvedDirectory.realSegments, folderName],
+                        [...slug, toSlugSegment(folderName)],
                     );
 
-                    if (!hasPublishedNotes)
+                    if (!summary.latestPost)
                         return null;
 
                     return {
                         type: "directory" as const,
                         name: folderName,
                         slug: [...slug, toSlugSegment(folderName)],
+                        postCount: summary.postCount,
+                        latestPost: summary.latestPost,
                     };
                 }),
         )

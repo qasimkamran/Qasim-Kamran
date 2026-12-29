@@ -1,4 +1,4 @@
-import { type CSSProperties } from "react";
+import { type CSSProperties, ViewTransition } from "react";
 
 import { type ParsedNote } from "@/lib/blog";
 import { arabicTextProps, containsArabic } from "@/lib/arabic";
@@ -16,7 +16,7 @@ export default function BlogNotePage({
 }) {
     return (
         <main
-            className="-mx-4 min-h-screen px-10 py-12 md:-ml-[5vw] md:mr-0 md:pl-[calc(5vw+1.5rem)] md:pr-6"
+            className="blog-note-page -mx-4 min-h-screen px-10 py-12 md:-ml-[5vw] md:mr-0 md:pl-[calc(5vw+1.5rem)] md:pr-6"
             style={getNoteStyles(note)}
         >
             <SiteBackgroundSync background={note.background} />
@@ -25,7 +25,12 @@ export default function BlogNotePage({
 
                 <article>
                     <NoteHeader note={note} />
-                    <MarkdownContent content={note.content} />
+                    <div
+                        className="blog-note-delayed-content"
+                        style={note.foreground ? { color: note.foreground } : undefined}
+                    >
+                        <MarkdownContent content={note.content} />
+                    </div>
                 </article>
             </div>
         </main>
@@ -53,13 +58,21 @@ function NoteHeader({ note }: { note: ParsedNote }) {
             <div className="flex items-start gap-4">
                 <h1
                     className={`min-w-0 flex-1 font-bold ${containsArabic(note.title) ? "text-[2.3625rem]" : "text-4xl"}`}
+                    style={note.foreground ? { color: note.foreground } : undefined}
                     {...arabicTextProps(note.title)}
                 >
-                    {note.title}
+                    <ViewTransition
+                        name={`blog-note-title-${note.slug.join("-")}`}
+                        share="blog-note-title"
+                    >
+                        <span className="inline-block max-w-full">
+                            {note.title}
+                        </span>
+                    </ViewTransition>
                 </h1>
 
                 {(demoAnchor || githubUrl) && (
-                    <div className="ml-auto flex shrink-0 items-center gap-2">
+                    <div className="blog-note-delayed-content ml-auto flex shrink-0 items-center gap-2">
                         {demoAnchor && (
                             <a
                                 href={demoAnchor}
@@ -85,8 +98,9 @@ function NoteHeader({ note }: { note: ParsedNote }) {
 
             {note.date && (
                 <time
-                    className="mt-4 block text-sm opacity-70"
+                    className="blog-note-delayed-content mt-4 block text-sm opacity-70"
                     dateTime={note.date}
+                    style={note.foreground ? { color: note.foreground } : undefined}
                 >
                     Last Modified: {note.date}
                 </time>

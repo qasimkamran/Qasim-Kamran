@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
     allowedDevOrigins: ["instance02"],
+    experimental: {
+        viewTransition: true,
+    },
     async redirects() {
         return [
             {
